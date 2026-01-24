@@ -45,7 +45,7 @@ const TAGLINE_WORDS = [
   { word: "laudos", appearFrame: TAGLINE_START + 18 },
   { word: "com", appearFrame: TAGLINE_START + 24 },
   { word: "IA", appearFrame: TAGLINE_START + 30 },
-  { word: "agentica.", appearFrame: TAGLINE_START + 36 },
+  { word: "agêntica.", appearFrame: TAGLINE_START + 36 },
 ];
 
 const LOGO_APPEAR_START = 65;
@@ -165,7 +165,7 @@ export const OutroScene: React.FC = () => {
               extrapolateRight: "clamp",
             });
 
-            const isHighlighted = wordData.word === "IA" || wordData.word === "agentica.";
+            const isHighlighted = wordData.word === "IA" || wordData.word === "agêntica.";
 
             return (
               <span

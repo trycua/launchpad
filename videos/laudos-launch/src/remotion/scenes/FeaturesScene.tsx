@@ -204,7 +204,7 @@ export const FeaturesScene: React.FC = () => {
             opacity: taglineOpacity,
           }}
         >
-          Assistente de laudos com IA agentica
+          Assistente de laudos com IA agêntica
         </span>
       </div>
 
