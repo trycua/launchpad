@@ -25,13 +25,13 @@ const COLORS = {
   accentLight: "#E0EDFF",
 };
 
-// Word-by-word intro animation
+// Word-by-word intro animation - PT-BR
 const LINE1_WORDS = [
-  { word: "Radiologists", appearFrame: 15 },
-  { word: "spend", appearFrame: 22 },
-  { word: "hours", appearFrame: 29 },
-  { word: "writing", appearFrame: 36 },
-  { word: "reports.", appearFrame: 43 },
+  { word: "Radiologistas", appearFrame: 15 },
+  { word: "gastam", appearFrame: 22 },
+  { word: "horas", appearFrame: 29 },
+  { word: "escrevendo", appearFrame: 36 },
+  { word: "laudos.", appearFrame: 43 },
 ];
 
 const SLIDE_DURATION = 10;
@@ -39,9 +39,9 @@ const SLIDE_DURATION = 10;
 // Second line timing
 const LINE2_START = 75;
 const LINE2_WORDS = [
-  { word: "Every.", appearFrame: LINE2_START },
-  { word: "Single.", appearFrame: LINE2_START + 12 },
-  { word: "Day.", appearFrame: LINE2_START + 24 },
+  { word: "Todos.", appearFrame: LINE2_START },
+  { word: "Os.", appearFrame: LINE2_START + 12 },
+  { word: "Dias.", appearFrame: LINE2_START + 24 },
 ];
 
 // Transition timing
@@ -50,7 +50,6 @@ const FADE_OUT_DURATION = 20;
 
 // Third message timing
 const LINE3_START = 160;
-const LINE3_TEXT = "What if AI could help?";
 
 export const INTRO_SCENE_DURATION = 210; // 7 seconds at 30fps
 
@@ -100,7 +99,7 @@ export const IntroScene: React.FC = () => {
           padding: "0 80px",
         }}
       >
-        {/* Line 1: "Radiologists spend hours writing reports." */}
+        {/* Line 1: "Radiologistas gastam horas escrevendo laudos." */}
         <div
           style={{
             display: "flex",
@@ -130,8 +129,8 @@ export const IntroScene: React.FC = () => {
               extrapolateRight: "clamp",
             });
 
-            // Highlight "hours" in accent color
-            const isHighlighted = wordData.word === "hours";
+            // Highlight "horas" in accent color
+            const isHighlighted = wordData.word === "horas";
 
             return (
               <span
@@ -152,7 +151,7 @@ export const IntroScene: React.FC = () => {
           })}
         </div>
 
-        {/* Line 2: "Every. Single. Day." */}
+        {/* Line 2: "Todos. Os. Dias." */}
         <div
           style={{
             display: "flex",
@@ -213,7 +212,7 @@ export const IntroScene: React.FC = () => {
           })}
         </div>
 
-        {/* Line 3: "What if AI could help?" */}
+        {/* Line 3: "E se a IA pudesse ajudar?" */}
         {frame >= LINE3_START && (
           <div
             style={{
@@ -234,9 +233,9 @@ export const IntroScene: React.FC = () => {
                 letterSpacing: "-0.02em",
               }}
             >
-              What if{" "}
-              <span style={{ color: COLORS.accent }}>AI</span>
-              {" "}could help?
+              E se a{" "}
+              <span style={{ color: COLORS.accent }}>IA</span>
+              {" "}pudesse ajudar?
             </span>
           </div>
         )}

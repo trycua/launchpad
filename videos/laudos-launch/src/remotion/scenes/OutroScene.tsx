@@ -55,9 +55,9 @@ const CTA_START = LOGO_APPEAR_START + LOGO_SCRAMBLE_DURATION + 15;
 
 // Stats that appear at the bottom
 const STATS = [
-  { value: "100%", label: "Cloud" },
-  { value: "LGPD", label: "Compliant" },
-  { value: "LaudAI", label: "Powered" },
+  { value: "100%", label: "Nuvem" },
+  { value: "LGPD", label: "Compliance" },
+  { value: "LaudAI", label: "Potência" },
 ];
 const STATS_START = CTA_START + 20;
 const STATS_STAGGER = 10;
