@@ -2,6 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { VIDEO_WIDTH, VIDEO_HEIGHT, VIDEO_FPS } from "../../types/constants";
 import { IntroScene, INTRO_SCENE_DURATION } from "./scenes/IntroScene";
+import { ProblemScene, PROBLEM_SCENE_DURATION } from "./scenes/ProblemScene";
 import { FeaturesScene, FEATURES_SCENE_DURATION } from "./scenes/FeaturesScene";
 import { DemoScene, DEMO_SCENE_DURATION } from "./scenes/DemoScene";
 import { OutroScene, OUTRO_SCENE_DURATION } from "./scenes/OutroScene";
@@ -25,6 +26,15 @@ export const RemotionRoot: React.FC = () => {
         id="IntroScene"
         component={IntroScene}
         durationInFrames={INTRO_SCENE_DURATION}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+      />
+
+      <Composition
+        id="ProblemScene"
+        component={ProblemScene}
+        durationInFrames={PROBLEM_SCENE_DURATION}
         fps={VIDEO_FPS}
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
