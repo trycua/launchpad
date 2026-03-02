@@ -1,0 +1,5 @@
+scenedetect[opencv]>=0.6
+colorgram.py>=1.2
+librosa>=0.10
+opencv-python>=4.8
+numpy>=1.24
