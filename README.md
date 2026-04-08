@@ -19,17 +19,9 @@
 
 <br/>
 
-<div align="center">
-  <video src="https://github.com/user-attachments/assets/78347b08-e36a-43ce-a781-31c114c333fd" width="600" autoplay loop muted playsinline>
-    Your browser does not support the video tag.
-  </video>
-</div>
+A monorepo for creating product launch videos using **Remotion**, **Next.js**, and **TailwindCSS**. Built for teams who want to make videos with React instead of traditional video editors, now with a Codex-first workflow baked into the repo.
 
-<br/>
-
-A monorepo for creating product launch videos using **Remotion**, **Next.js**, and **TailwindCSS**. Built for teams who want to make videos with React instead of traditional video editors.
-
-Works great with **Claude Code** + [Remotion Skills](https://github.com/remotion-dev/skills).
+Works great with **Codex** for AI-assisted video development.
 
 > [!NOTE]
 > If you find this project useful, consider giving [Cua](https://github.com/trycua/cua) a star!
@@ -96,19 +88,23 @@ pnpm --filter @launchpad/cuabench remotion
 
 ---
 
-## Using with Claude Code
+## Using with Codex
 
-Install Remotion skills for AI-assisted video development:
+Codex should use this repo's built-in project memory and docs directly:
 
-```bash
-npx skills add remotion-dev/skills
-```
+- Start with `AGENTS.md` for the project contract and working rules
+- Use [Codex Workflow](./docs/CODEX_WORKFLOW.md) for prompting patterns and task flow
+- Inspect `videos/cuabench/` before creating new scenes or abstractions
+- Prefer `pnpm create-video` when starting a new package so the template remains the source of truth
+- For a verified render smoke test, use `pnpm --filter @launchpad/cuabench exec remotion render CuaBenchFull --frames=0-5`
 
-Then describe what you want:
+Example prompt:
 
-> "Create an intro scene with word-by-word text reveal, white text on dark background"
+> Create an intro scene with word-by-word text reveal, white text on a dark background, then register it in the full composition.
 
-See [Claude Code Workflow](./docs/CLAUDE_CODE_WORKFLOW.md) for details.
+### Claude Compatibility
+
+This repo previously documented a Claude Code workflow. That guidance is now legacy and should only be kept for compatibility if you still use Claude in parallel.
 
 ---
 
@@ -124,10 +120,18 @@ See [Claude Code Workflow](./docs/CLAUDE_CODE_WORKFLOW.md) for details.
 
 ---
 
+## Runtime
+
+- Node.js: `20+` supported, `20 LTS` recommended, via [`.nvmrc`](/Users/pablomeneses/Documents/Codex/Trycua/.nvmrc) when available
+- pnpm: `9.x`
+
+---
+
 ## Resources
 
 - [Getting Started](./docs/GETTING_STARTED.md)
 - [Creating Videos](./docs/CREATING_VIDEOS.md)
+- [Codex Workflow](./docs/CODEX_WORKFLOW.md)
 - [Shared Components](./docs/SHARED_COMPONENTS.md)
 - [Remotion Documentation](https://remotion.dev/docs)
 

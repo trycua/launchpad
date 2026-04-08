@@ -8,7 +8,6 @@ import {
   Audio,
   Sequence,
   staticFile,
-  Video,
   Img,
 } from "remotion";
 import { loadFont, fontFamily } from "@remotion/google-fonts/Urbanist";
@@ -146,6 +145,7 @@ const getLineAssignments = () => {
 
 const LINE_ASSIGNMENTS = getLineAssignments();
 const TOTAL_LINES = Math.max(...LINE_ASSIGNMENTS) + 1;
+const BACKGROUND_IMAGE_SCALE = 1.14;
 
 // Video background component (uses local frame from Sequence)
 const VideoBackground: React.FC<{ globalFrame: number }> = ({ globalFrame }) => {
@@ -172,6 +172,20 @@ const VideoBackground: React.FC<{ globalFrame: number }> = ({ globalFrame }) => 
     { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }
   );
 
+  const backgroundScale = interpolate(
+    phase2Frame,
+    [VIDEO_START_RELATIVE, VIDEO_START_RELATIVE + VIDEO_DURATION],
+    [BACKGROUND_IMAGE_SCALE, 1],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }
+  );
+
+  const backgroundTranslateX = interpolate(
+    phase2Frame,
+    [VIDEO_START_RELATIVE, VIDEO_START_RELATIVE + VIDEO_DURATION],
+    [-80, 0],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.quad) }
+  );
+
   return (
     <div
       style={{
@@ -181,14 +195,14 @@ const VideoBackground: React.FC<{ globalFrame: number }> = ({ globalFrame }) => 
         filter: `blur(${videoBlur}px)`,
       }}
     >
-      <Video
-        src={staticFile("cuabench-short.mp4")}
+      <Img
+        src={staticFile("website-screenshot.png")}
         style={{
           width: "100%",
           height: "100%",
           objectFit: "cover",
+          transform: `scale(${backgroundScale}) translateX(${backgroundTranslateX}px)`,
         }}
-        muted
       />
     </div>
   );

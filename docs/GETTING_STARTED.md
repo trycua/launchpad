@@ -4,7 +4,7 @@ This guide will help you set up Launchpad and create your first video.
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 20+ (`20 LTS` recommended)
 - pnpm 9+ (`npm install -g pnpm`)
 
 ## Setup
@@ -20,22 +20,28 @@ This guide will help you set up Launchpad and create your first video.
    pnpm install
    ```
 
-3. Create your first video:
+3. Read the repository memory:
+   - `AGENTS.md`
+   - `docs/CODEX_WORKFLOW.md`
+
+4. Create your first video:
    ```bash
    pnpm create-video
    ```
 
-4. Follow the prompts to name your video and choose dimensions.
+5. Follow the prompts to name your video and choose dimensions.
 
 ## Development Workflow
 
 ### 1. Open Remotion Studio
 
-Remotion Studio is a visual editor for your video with live preview:
+Remotion Studio is the primary visual validation loop:
 
 ```bash
-pnpm remotion --filter=@launchpad/YourVideo
+pnpm --filter @launchpad/cuabench remotion
 ```
+
+For a newly created video, replace the package name with your workspace package.
 
 This opens a browser with:
 - Live video preview
@@ -70,7 +76,7 @@ Changes auto-reload in Remotion Studio.
 For a simpler preview with the Next.js web player:
 
 ```bash
-pnpm dev --filter=@launchpad/YourVideo
+pnpm --filter @launchpad/cuabench dev
 ```
 
 Open http://localhost:3000 to see the player.
@@ -80,7 +86,7 @@ Open http://localhost:3000 to see the player.
 When ready, render the final video:
 
 ```bash
-pnpm render --filter=@launchpad/YourVideo
+pnpm --filter @launchpad/cuabench render
 ```
 
 The output will be in `videos/your-video/out/`.
@@ -89,4 +95,4 @@ The output will be in `videos/your-video/out/`.
 
 - Read [Creating Videos](./CREATING_VIDEOS.md) for detailed scene creation
 - Explore [Shared Components](./SHARED_COMPONENTS.md) for reusable animations
-- Try [Claude Code Workflow](./CLAUDE_CODE_WORKFLOW.md) for AI-assisted development
+- Use [Codex Workflow](./CODEX_WORKFLOW.md) for AI-assisted development

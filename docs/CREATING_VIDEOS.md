@@ -12,7 +12,7 @@ This interactive CLI will:
 1. Ask for a video name (kebab-case, e.g., `product-launch`)
 2. Ask for a display name (e.g., "Product Launch")
 3. Let you choose video dimensions (1080p, 720p, 4K, square, vertical)
-4. Scaffold all necessary files
+4. Scaffold all necessary files from `videos/_template`
 
 ## Video Project Structure
 
@@ -23,22 +23,18 @@ videos/your-video/
 ├── remotion.config.ts
 ├── next.config.js
 ├── public/                 # Video-specific assets
-│   ├── music.wav
-│   └── images/
 ├── src/
-│   ├── app/               # Next.js web player
+│   ├── app/                # Next.js web player
 │   │   ├── layout.tsx
 │   │   └── page.tsx
 │   ├── remotion/
-│   │   ├── Root.tsx       # Composition registry
-│   │   ├── index.ts       # Entry point
-│   │   └── scenes/        # Your video scenes
-│   │       ├── IntroScene.tsx
-│   │       └── FullVideo.tsx
+│   │   ├── Root.tsx        # Composition registry
+│   │   ├── index.ts        # Entry point
+│   │   └── scenes/         # Your video scenes
 │   └── styles/
 │       └── global.css
 └── types/
-    └── constants.ts       # Video dimensions, FPS
+    └── constants.ts        # Video dimensions, FPS
 ```
 
 ## Creating Scenes
@@ -46,11 +42,9 @@ videos/your-video/
 ### Basic Scene Structure
 
 ```tsx
-// src/remotion/scenes/MyScene.tsx
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 
-// Export duration constant (in frames, at 30fps: 30 frames = 1 second)
-export const MY_SCENE_DURATION = 90; // 3 seconds
+export const MY_SCENE_DURATION = 90;
 
 export const MyScene: React.FC = () => {
   const frame = useCurrentFrame();
@@ -109,12 +103,11 @@ export const RemotionRoot: React.FC = () => {
 };
 ```
 
-## Combining Scenes (Full Video)
+## Combining Scenes
 
 Use `Series` to sequence multiple scenes:
 
 ```tsx
-// src/remotion/scenes/FullVideo.tsx
 import { AbsoluteFill, Series, Audio, staticFile } from "remotion";
 import { IntroScene, INTRO_DURATION } from "./IntroScene";
 import { DemoScene, DEMO_DURATION } from "./DemoScene";
@@ -125,7 +118,6 @@ export const FULL_VIDEO_DURATION = INTRO_DURATION + DEMO_DURATION + OUTRO_DURATI
 export const FullVideo: React.FC = () => {
   return (
     <AbsoluteFill>
-      {/* Background music */}
       <Audio src={staticFile("music.wav")} volume={0.3} />
 
       <Series>
@@ -146,89 +138,17 @@ export const FullVideo: React.FC = () => {
 };
 ```
 
-## Adding Audio
+## Codex Tips
 
-Place audio files in `public/`:
-
-```tsx
-import { Audio, staticFile } from "remotion";
-
-// Background music (plays throughout)
-<Audio src={staticFile("music.wav")} volume={0.3} />
-
-// Sound effect at specific frame
-<Audio src={staticFile("whoosh.wav")} startFrom={30} />
-```
-
-## Adding Images/Videos
-
-```tsx
-import { Img, Video, staticFile } from "remotion";
-
-// Image
-<Img src={staticFile("screenshot.png")} />
-
-// Video
-<Video src={staticFile("demo.mp4")} />
-```
-
-## Animation Tips
-
-### Frame-based Animation
-
-```tsx
-const frame = useCurrentFrame();
-
-// Animate over 30 frames (1 second)
-const opacity = interpolate(frame, [0, 30], [0, 1], {
-  extrapolateRight: "clamp",
-});
-
-return <div style={{ opacity }}>Fading in</div>;
-```
-
-### Spring Animation
-
-```tsx
-import { spring, useCurrentFrame, useVideoConfig } from "remotion";
-
-const frame = useCurrentFrame();
-const { fps } = useVideoConfig();
-
-const scale = spring({
-  frame,
-  fps,
-  config: { damping: 10, stiffness: 100 },
-});
-
-return <div style={{ transform: `scale(${scale})` }}>Bouncy!</div>;
-```
-
-### Staggered Elements
-
-```tsx
-const items = ["First", "Second", "Third"];
-
-return (
-  <>
-    {items.map((item, i) => (
-      <FadeIn key={item} delay={i * 15} direction="up">
-        <div>{item}</div>
-      </FadeIn>
-    ))}
-  </>
-);
-```
+- Ask Codex to inspect an existing video package before creating new abstractions.
+- Mention whether the change is scene-local, composition-level, or template-wide.
+- Ask Codex to reuse `@launchpad/shared` and `@launchpad/assets` before creating custom helpers.
+- For scaffolding changes, explicitly mention both `scripts/create-video.ts` and `videos/_template`.
 
 ## Rendering
 
 ```bash
-# Full quality render
-pnpm render --filter=@launchpad/YourVideo
-
-# Half resolution (faster preview)
-pnpm render --filter=@launchpad/YourVideo -- --scale=0.5
-
-# Specific composition
-pnpm render --filter=@launchpad/YourVideo -- --composition=IntroScene
+pnpm --filter @launchpad/cuabench render
+pnpm --filter @launchpad/cuabench render -- --scale=0.5
+pnpm --filter @launchpad/cuabench render -- --composition=IntroScene
 ```

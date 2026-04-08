@@ -7,7 +7,6 @@ import {
   Audio,
   Sequence,
   staticFile,
-  Video,
   Img,
 } from "remotion";
 import { loadFont, fontFamily } from "@remotion/google-fonts/Urbanist";
@@ -57,6 +56,7 @@ const VIDEO_BLUR_DURATION = 25; // Blur transition duration - clears as cua-benc
 const VIDEO_DURATION = 60; // 2 seconds at 30fps
 const VIDEO_FADE_START = VIDEO_START + VIDEO_DURATION - 12;
 const VIDEO_FADE_DURATION = 12;
+const BACKGROUND_IMAGE_SCALE = 1.12;
 
 // Total scene duration - no extra padding
 export const TYPING_SCENE_DURATION = VIDEO_START + VIDEO_DURATION;
@@ -253,6 +253,24 @@ export const TypingScene: React.FC = () => {
         )
       : 12;
 
+  const backgroundScale =
+    frame >= VIDEO_START
+      ? interpolate(frame, [VIDEO_START, VIDEO_START + VIDEO_DURATION], [BACKGROUND_IMAGE_SCALE, 1], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+          easing: Easing.out(Easing.cubic),
+        })
+      : BACKGROUND_IMAGE_SCALE;
+
+  const backgroundTranslateY =
+    frame >= VIDEO_START
+      ? interpolate(frame, [VIDEO_START, VIDEO_START + VIDEO_DURATION], [-36, 0], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+          easing: Easing.out(Easing.quad),
+        })
+      : -36;
+
   // Just show the text directly (no scramble effect)
   const displayText = frame >= REVEAL_START ? REVEAL_TEXT : "";
 
@@ -304,14 +322,14 @@ export const TypingScene: React.FC = () => {
             filter: `blur(${videoBlur}px)`,
           }}
         >
-          <Video
-            src={staticFile("cuabench-short.mp4")}
+          <Img
+            src={staticFile("website-screenshot.png")}
             style={{
               width: "100%",
               height: "100%",
               objectFit: "cover",
+              transform: `scale(${backgroundScale}) translateY(${backgroundTranslateY}px)`,
             }}
-            muted
           />
         </div>
       </Sequence>
