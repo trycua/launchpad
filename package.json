@@ -2,6 +2,10 @@
   "name": "launchpad",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=20 <26",
+    "pnpm": "9.x"
+  },
   "packageManager": "pnpm@9.15.0",
   "scripts": {
     "dev": "turbo run dev",
@@ -13,8 +17,16 @@
     "render": "turbo run render",
     "deploy": "turbo run deploy"
   },
+  "pnpm": {
+    "overrides": {
+      "baseline-browser-mapping": "2.10.16"
+    }
+  },
   "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^5.62.0",
+    "@typescript-eslint/parser": "^5.62.0",
     "@types/node": "^20.12.14",
+    "eslint": "^8.57.1",
     "prettier": "^3.6.0",
     "tsx": "^4.19.0",
     "turbo": "^2.3.0",

@@ -11,6 +11,7 @@ export default function Home() {
 
       <div className="rounded-lg overflow-hidden shadow-2xl">
         <Player
+          acknowledgeRemotionLicense
           component={FullVideo}
           durationInFrames={FULL_VIDEO_DURATION}
           fps={VIDEO_FPS}
